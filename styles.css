@@ -34,10 +34,14 @@ h1 { font-size: clamp(3.75rem, 7vw, 7rem); letter-spacing: -.045em; }
 h1 span { color: var(--violet); }
 h2 { font-size: clamp(2.6rem, 5vw, 5rem); letter-spacing: -.035em; }
 h3 { font-size: clamp(1.75rem, 3vw, 2.6rem); }
-.intro-text { max-width: 390px; font-size: 1.14rem; color: var(--muted); margin: 23px 0; }
-.button { background: var(--violet); color: white; padding: 11px 16px; text-decoration: none; }
+.intro-text { max-width: 500px; font-size: 1.14rem; color: var(--muted); margin: 23px 0; }
+.actions { gap: 12px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; font-weight: 600; border: 1px solid var(--violet); background: var(--violet); color: white; padding: 11px 16px; text-decoration: none; }
 .button:hover { background: #392596; }
 .button span { margin-left: 8px; }
+.button-outline { color: var(--violet); background: transparent; }
+.button-outline:hover { background: var(--lavender); }
+.actions .text-link { padding: 10px 4px; font-weight: 500; }
 .chart { background: var(--white); border: 1px solid var(--line); box-shadow: 8px 8px 0 var(--lavender); margin: 0; padding: clamp(18px, 2.5vw, 32px); }
 .chart-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; }
 .chart h2 { font-size: clamp(2.5rem, 4vw, 3.8rem); }
@@ -74,6 +78,11 @@ figcaption { display: flex; flex-wrap: wrap; gap: 5px 15px; justify-content: spa
 .career { background: var(--lavender); }
 .career-grid { display: grid; grid-template-columns: 1fr 1.65fr; gap: clamp(24px, 7vw, 100px); }
 .career-grid > div:first-child h3 { margin-top: 32px; }
+.degree { line-height: 1.55; }
+.degree strong { color: var(--ink); font-weight: 600; }
+.degree small { font-size: .9rem; }
+.skill-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; }
+.skill-list li { border: 1px solid #c5b8e5; border-radius: 4px; background: var(--white); color: var(--ink); padding: 5px 10px; font-size: .82rem; }
 .timeline { border-left: 1px solid #b0a4cf; }
 .timeline article { padding: 0 0 22px 24px; position: relative; }
 .timeline article::before { content: ""; position: absolute; left: -5px; top: 3px; width: 9px; height: 9px; background: var(--violet); border-radius: 50%; }
@@ -82,6 +91,9 @@ figcaption { display: flex; flex-wrap: wrap; gap: 5px 15px; justify-content: spa
 .timeline p:last-child { margin: 0; }
 .contact { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
 .contact h2 { margin-bottom: 12px; }
+.contact p:not(.eyebrow) { color: var(--muted); margin: 0 0 12px; }
+.email-link { font-weight: 600; overflow-wrap: anywhere; }
+.contact > div { min-width: 0; }
 @media (max-width: 900px) {
   .wrap { width: calc(100% - 56px); }
   .hero { gap: 28px; }
@@ -97,6 +109,8 @@ figcaption { display: flex; flex-wrap: wrap; gap: 5px 15px; justify-content: spa
   nav { font-size: .78rem; gap: 9px; }
   .hero, .feature, .career-grid { grid-template-columns: 1fr; }
   .hero { gap: 36px; }
+  .actions { gap: 10px; }
+  .actions .button { flex: 0 1 auto; }
   h1 { font-size: clamp(3.25rem, 11vw, 4.7rem); }
   .outcome-grid div { padding: 14px 8px; font-size: .78rem; }
   .outcome-grid strong { font-size: 2.65rem; }
