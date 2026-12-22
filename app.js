@@ -64,11 +64,6 @@ initializeChart();
       }
       ctx.fillStyle = 'rgba(130,96,227,' + alpha * .62 + ')';
       ctx.beginPath(); ctx.arc(p.x, p.y, 1.6 + alpha * 1.4, 0, Math.PI * 2); ctx.fill();
-      if (p.label) {
-        ctx.font = '9px monospace';
-        ctx.fillStyle = 'rgba(121,88,214,' + alpha * .62 + ')';
-        ctx.fillText(p.label, Math.max(3, Math.min(width - 58, p.x + 8)), Math.max(12, p.y - 7));
-      }
     }
     for (const p of bursts) {
       const t = Math.max(0, time - p.time) / 700, opacity = 1 - t;
@@ -82,9 +77,6 @@ initializeChart();
         ctx.fillStyle = 'rgba(138,100,226,' + opacity * .85 + ')';
         ctx.fillRect(x - 2, y - 2, 4, 4);
       }
-      ctx.font = '10px monospace';
-      ctx.fillStyle = 'rgba(112,72,210,' + opacity * .82 + ')';
-      ctx.fillText('x:' + Math.round(p.x) + ' y:' + Math.round(p.y), Math.max(4, Math.min(width - 103, p.x + 15)), Math.max(13, p.y - 15 - t * 15));
     }
     if (trail.length || bursts.length) schedule();
   }
@@ -92,10 +84,8 @@ initializeChart();
     if (!query.matches || event.pointerType !== 'mouse') return;
     const x = event.clientX, y = event.clientY, time = performance.now();
     if (lastPoint && Math.hypot(x-lastPoint.x,y-lastPoint.y) < 16) return;
-    const label = !lastPoint || time - lastPoint.labelTime > 140 ? String(Math.round(x)) + ',' + String(Math.round(y)) : '';
-    const labelTime = label ? time : lastPoint.labelTime;
-    lastPoint = {x,y,labelTime};
-    trail.push({x,y,time,label});
+    lastPoint = {x,y};
+    trail.push({x,y,time});
     if (trail.length > 24) trail.shift();
     schedule();
   }
