@@ -1,4 +1,4 @@
-# Eden Abeselom Habteslasie | Data analyst portfolio
+# Eden Habteslasie | Data analyst portfolio
 
 A static portfolio built with HTML, CSS, and vanilla JavaScript.
 
